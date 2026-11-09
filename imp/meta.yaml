@@ -52,12 +52,12 @@ requirements:
     # We need both the libprotobuf library and the Python wrappers
     - libprotobuf
     - protobuf
-    # We only need the library; we don't use the OpenCV Python wrappers
-    - libopencv
     - eigen
     - cereal
     # Force usage of conda-forge fftw, not salilab
     - fftw >3.3.4
+    - libtiff
+    - libjpeg-turbo
     - libtau
     - gsl
     - libcblas
