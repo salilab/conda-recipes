@@ -97,6 +97,9 @@ if [ `uname -s` = "Darwin" ]; then
   # Add extra padding to the Python extension so that install_name_tool works
   (cd ${modtop} && patch -p1 < ${RECIPE_DIR}/swig-mac.patch || exit 1) || exit 1
 else
+  # Some conda Pythons insist on including a non-existent crypt.h, so make
+  # an empty one if necessary
+  touch ${PREFIX}/include/crypt.h
   if [ `uname -m` = "aarch64" ]; then
     exetype="armv8-gnu"
   elif [ "${ARCH}" = "64" ]; then
