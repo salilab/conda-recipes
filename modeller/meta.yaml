@@ -1,20 +1,20 @@
 package:
   name: modeller
-  version: "10.8"
+  version: "10.9"
 
 source:
-  fn: modeller-10.8-mac.pax.gz [osx]
-  url: https://salilab.org/modeller/10.8/modeller-10.8-mac.pax.gz [osx]
-  sha256: 76272ed9485f5b6bc07826cef686ab3abed0ec81bc8f0a3e622ecdcae74d780b [osx]
-  fn: modeller-10.8.tar.gz [linux]
-  url: https://salilab.org/modeller/10.8/modeller-10.8.tar.gz [linux]
-  sha256: dde99dcad8e2945d48f9d87ea21addfad90f61ade14bbd7a7ad38b72530c5927 [linux]
-  fn: modeller10.8-32bit.zip [win32]
-  url: https://salilab.org/modeller/10.8/modeller10.8-32bit.zip [win32]
-  sha256: 693059c736714e78ee7efd92770cbcbf729d024aa6e9a731c5d0c5d1562f5ae1 [win32]
-  fn: modeller10.8-64bit.zip [win64]
-  url: https://salilab.org/modeller/10.8/modeller10.8-64bit.zip [win64]
-  sha256: a2d41859781ead560a95d1fdd8d6cff768b2b8a0fc3a42a55f6c6224f59e1317 [win64]
+  fn: modeller-10.9-mac.pax.gz [osx]
+  url: https://salilab.org/modeller/10.9/modeller-10.9-mac.pax.gz [osx]
+  sha256: af6cefd9978254b776e6fb0adb982ed5f5d83560ea9bb1b41b3c5a496bd36067 [osx]
+  fn: modeller-10.9.tar.gz [linux]
+  url: https://salilab.org/modeller/10.9/modeller-10.9.tar.gz [linux]
+  sha256: a68d36456fdc199c8a12a4d3234f6d4b788adcdd151acfe810d0671fc0115071 [linux]
+  fn: modeller10.9-32bit.zip [win32]
+  url: https://salilab.org/modeller/10.9/modeller10.9-32bit.zip [win32]
+  sha256: 00d6f425ed92e657b2ae0c49f848053a6c2564ea7cdc1c0dc67666562d4984f1 [win32]
+  fn: modeller10.9-64bit.zip [win64]
+  url: https://salilab.org/modeller/10.9/modeller10.9-64bit.zip [win64]
+  sha256: ef61ed6650b2d04fcf281295539bcb5725fbe8ba0f859e7401809a28d515baf2 [win64]
   patches:
     # On Mac pax.gz isn't extracted before patching, so we have to apply
     # this patch ourselves in build.sh
@@ -23,8 +23,8 @@ source:
 build:
   number: 0
   rpaths: [linux]
-    - lib/modeller-10.8/lib/x86_64-intel8/ [linux64]
-    - lib/modeller-10.8/lib/i386-intel8/ [linux32]
+    - lib/modeller-10.9/lib/x86_64-intel8/ [linux64]
+    - lib/modeller-10.9/lib/i386-intel8/ [linux32]
     - lib/hdf5-1146 [linux]
 
 requirements:
@@ -49,7 +49,7 @@ test:
     - pkg-config [unix]
   # Command line tool
   commands:
-    - mod10.8 --cflags --libs
+    - mod10.9 --cflags --libs
     - pkg-config --cflags --libs modeller [unix]
   # Python imports (cannot test without license key)
   #imports:
